@@ -1,0 +1,53 @@
+github- new repo- Webhook-trigger- 
+new file- first.py- 
+new file Jenkinsfile 
+commit
+
+Jenkinsfile
+pipeline {
+    agent any
+    stages {
+        stage('Checkout Source Code') {
+            steps {
+                echo 'Pulling code from Git repository...'
+                checkout scm
+            }
+        }
+        stage('Build & Execute Script') {
+            steps {
+                echo 'Running first.py...'
+                bat '"C:/Users/r kishan/AppData/Local/Programs/Python/Python314/python.exe" first.py'
+            }
+        }
+        stage('Code Stability Check') {
+            steps {
+                echo 'Verifying pipeline execution...'
+                bat 'echo "Python script executed successfully!"'
+            }
+        }
+    }
+    post {
+        success {
+            echo 'SUCCESS: CI Pipeline completed successfully!'
+        }
+        failure {
+            echo 'FAILURE: Pipeline failed. Check build logs.'
+        }
+    }
+}
+
+
+
+
+settings- webhook- payload url- pinggy.net- link in cmd
+.link/github-webhook/
+
+application type- application/json
+ssl verification - enable
+everything
+
+jenkins- new item- name Trigger3011 pipeline- 
+under trigger select github webhook trigger from gitscm polling
+under pipeline- pipline script from scm- scm git- repo url- master to main- script path jenkinsfile
+apply save
+
